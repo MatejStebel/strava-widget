@@ -30,8 +30,19 @@ No compilation, Python service, or separate API server is needed to run the widg
 
 ## Installation
 
-Download or clone this repository, then open a terminal in its root directory
-and run:
+Install the latest version directly from GitHub with:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MatejStebel/strava-widget/main/install.sh | bash
+```
+
+The installer downloads the source archive, checks the Plasma runtime, and
+installs the widget for your user; it does not need `sudo`, a build step, or a
+system package manager. It requires `curl` and `tar`. After adding the widget
+to your screen, enter your cafeteria number and Strava.cz username, then log in.
+After a successful login, the password is saved in KDE Wallet for future
+automatic sign-ins. To stage the package instead of installing it, download or
+clone this repository and run the installer locally:
 
 ```bash
 ./install.sh
