@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 import tempfile
 import unittest
 
@@ -232,6 +233,36 @@ class QmlSyntax(unittest.TestCase):
 
 
 class Installation(unittest.TestCase):
+    def test_curl_bootstrap_downloads_and_installs(self):
+        with tempfile.TemporaryDirectory(prefix='strava-curl-install-') as temporary:
+            temp = Path(temporary)
+            archive = temp / 'source.tar.gz'
+            with tarfile.open(archive, 'w:gz') as source:
+                source.add(PACKAGE, arcname='repository/package')
+
+            curl = temp / 'curl'
+            curl.write_text(
+                '#!/bin/sh\n'
+                'while [ "$#" -gt 0 ]; do\n'
+                '  if [ "$1" = "--output" ]; then output=$2; shift 2; else shift; fi\n'
+                'done\n'
+                f'cp "{archive}" "$output"\n'
+            )
+            curl.chmod(0o755)
+            plasmashell = temp / 'plasmashell'
+            plasmashell.write_text('#!/bin/sh\necho "plasmashell 6.3.0"\n')
+            plasmashell.chmod(0o755)
+            env = dict(os.environ, PATH=str(temp) + os.pathsep + os.environ['PATH'])
+            destination = temp / 'installed'
+            installer = (PACKAGE.parent / 'install.sh').read_text()
+            result = subprocess.run(
+                ['bash', '-s', '--', '--destination', str(destination)],
+                input=installer, cwd=temp, env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            for source in PACKAGE.rglob('*'):
+                if source.is_file():
+                    self.assertEqual(source.read_bytes(), (destination / source.relative_to(PACKAGE)).read_bytes())
+
     def test_staged_package(self):
         # A mock version command avoids launching plasmashell outside a desktop.
         # All module discovery and package copying still use the real installer.
