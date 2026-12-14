@@ -8,6 +8,10 @@ import "../code/strava.js" as Strava
 PlasmoidItem {
     id: root
     preferredRepresentation: fullRepresentation
+    Layout.minimumWidth: 320
+    Layout.minimumHeight: 260
+    Layout.preferredWidth: 480
+    Layout.preferredHeight: 420
     property string sessionPassword: ""
     property string accessToken: ""
     property string s5url: ""
@@ -229,8 +233,6 @@ PlasmoidItem {
     fullRepresentation: Item {
         implicitWidth: 480
         implicitHeight: 420
-        Layout.minimumWidth: 320
-        Layout.minimumHeight: 260
         ColumnLayout {
             anchors.fill: parent
             spacing: 5

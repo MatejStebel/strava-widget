@@ -184,6 +184,10 @@ class QmlSyntax(unittest.TestCase):
         source = MAIN.replace('import org.kde.plasma.plasmoid', '')
         source = source.replace('PlasmoidItem {', '''Item {
             width: 480; height: 420
+            property real minimumWidgetWidth: Layout.minimumWidth
+            property real minimumWidgetHeight: Layout.minimumHeight
+            property real preferredWidgetWidth: Layout.preferredWidth
+            property real preferredWidgetHeight: Layout.preferredHeight
             property var preferredRepresentation
             property Component fullRepresentation
             property var plasmoid: QtObject {
@@ -210,6 +214,10 @@ class QmlSyntax(unittest.TestCase):
             self.assertFalse(component.isError(), '\n'.join(e.toString() for e in component.errors()))
             obj = component.create()
             self.assertIsNotNone(obj)
+            self.assertEqual(obj.property('minimumWidgetWidth'), 320)
+            self.assertEqual(obj.property('minimumWidgetHeight'), 260)
+            self.assertEqual(obj.property('preferredWidgetWidth'), 480)
+            self.assertEqual(obj.property('preferredWidgetHeight'), 420)
             window = QQuickWindow()
             window.resize(480, 420)
             obj.setParentItem(window.contentItem())
@@ -220,8 +228,9 @@ class QmlSyntax(unittest.TestCase):
             from PySide6.QtCore import QDateTime, QDate, QTime
             obj.setProperty('currentDay', QDateTime(QDate(2026, 10, 13), QTime(12, 0)))
             obj.setProperty('menuLoaded', True)
-            for width in [480, 320, 800]:
+            for width, height in [(480, 420), (320, 260), (800, 600)]:
                 obj.setProperty('width', width)
+                obj.setProperty('height', height)
                 for _ in range(10):
                     APP.processEvents()
             obj.deleteLater()

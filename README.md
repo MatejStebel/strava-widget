@@ -12,6 +12,7 @@ including meals you haven't ordered.
   when provided by your cafeteria.
 - **Meal details:** displays order quantities, descriptions, and allergens when available.
 - **Automatic refresh:** configurable refresh interval, manual refresh, and date updates after midnight.
+- **Resizable on desktop:** use Plasma's resize handles to adjust the widget size; the minimum is 320 × 260.
 - **KWallet integration:** securely save your password and sign in automatically.
 - **Native Plasma interface:** follows your desktop theme, with styling and
   password handling based on [bakalari-widget](https://github.com/MatejStebel/bakalari-widget).
